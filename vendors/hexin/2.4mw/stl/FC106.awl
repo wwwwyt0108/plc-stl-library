@@ -1,0 +1,170 @@
+SUBROUTINE_BLOCK  手动页面:FC106
+TITLE=
+BEGIN
+Network 1 启动
+LD        V2800.3
+LPS
+LDN       V2800.1
+AW=       VW29000, 0
+AR<       VD5012, VD7052
+ALD
+TON       T113, 5
+LRD
+AW=       VW29000, 0
+LPS
+TON       T124, 10
+LPP
+A         T124
+R         V2800.3, 1
+LRD
+A         T113
+MOVW      50, VW29000
+LRD
+AW=       VW29000, 50
+MOVW      100, VW29000
+AENO
+R         V25005.1, 1
+S         V25005.0, 1
+S         V25005.2, 1
+LRD
+LDW=      VW29000, 100
+A         I2.3
+A         I2.0
+A         I2.4
+ALD
+MOVW      150, VW29000
+LPP
+AW=       VW29000, 150
+MOVW      200, VW29000
+AENO
+S         V25001.1, 1
+Network 2 循环
+LD        V2800.3
+LPS
+AW=       VW29000, 200
+LPS
+AR>       VD5012, VD7086
+TON       T114, 20
+LPP
+A         T114
+MOVW      250, VW29000
+AENO
+R         V25001.1, 1
+S         V25001.0, 1
+LPP
+AW=       VW29000, 250
+LPS
+AR<       VD5012, VD7052
+LPS
+TON       T115, 20
+LPP
+A         T115
+S         V25001.1, 1
+LRD
+AR>       VD5012, 0.7
+LPS
+TON       T116, 20
+LPP
+A         T116
+R         V25001.1, 1
+LRD
+A         V25001.0
+LPS
+AR<       VD5012, VD7090
+TON       T117, 20
+LPP
+TON       T119, VW7094
+LRD
+AN        V25001.0
+LPS
+AR>       VD5012, VD7086
+TON       T118, 20
+LPP
+TON       T120, VW7096
+LRD
+LD        T117
+O         T119
+ALD
+LPS
+R         V25001.0, 1
+LPP
+EU
+INCW      VW29002
+LPP
+LD        T118
+O         T120
+ALD
+S         V25001.0, 1
+Network 3 停止
+LD        V2800.3
+LPS
+ED
+=         L63.7
+LPP
+LDW=      VW29000, 250
+AW>=      VW29002, VW7098
+ALD
+O         L63.7
+LPS
+MOVW      0, VW29000
+AENO
+R         V25001.0, 1
+R         V25005.1, 1
+R         V25005.2, 1
+LPP
+MOVW      0, VW29002
+AENO
+R         V25005.0, 1
+R         V25001.1, 1
+R         V2800.3, 1
+Network 4
+LD        V2800.6
+LPS
+EU
+R         V25005.1, 1
+S         V25005.0, 1
+R         V25005.2, 1
+LRD
+LD        V25005.0
+A         I2.3
+A         I2.0
+A         I2.5
+ALD
+S         V25001.1, 1
+LRD
+A         I1.5
+TON       T121, 1
+LRD
+A         T121
+=         L63.7
+LPP
+ED
+O         L63.7
+R         V25005.1, 1
+R         V25005.0, 1
+R         V25005.2, 1
+R         V25001.1, 1
+R         V2800.6, 1
+Network 5
+LD        V2800.7
+LPS
+EU
+R         V25005.0, 1
+S         V25005.1, 1
+S         V25005.2, 1
+S         V25001.1, 1
+LRD
+AR>       VD5012, VD7086
+TON       T122, 10
+LRD
+A         T122
+=         L63.7
+LPP
+ED
+O         L63.7
+R         V25005.0, 1
+R         V25005.1, 1
+R         V25005.2, 1
+R         V25001.1, 1
+R         V2800.7, 1
+END_SUBROUTINE_BLOCK

@@ -1,0 +1,74 @@
+SUBROUTINE_BLOCK  IO映射:FC104
+TITLE=
+BEGIN
+Network 1 映射IO点，其中V101对用世界V102，V102对应实际V103，V103对应实际V202，Q0.7以映射为准
+LD        SM0.0
+LPS
+A         V25000.0
+=         Q0.0
+LRD
+A         V25000.1
+=         Q0.1
+LRD
+LD        V25000.2
+O         V25005.0
+ALD
+=         Q0.2
+LRD
+LD        V25000.3
+ON        V25005.0
+ALD
+=         Q0.3
+LRD
+LD        V25000.4
+O         V25005.1
+ALD
+=         Q0.4
+LRD
+LD        V25000.5
+ON        V25005.1
+ALD
+=         Q0.5
+LRD
+LD        V25000.6
+O         V25005.2
+ALD
+=         Q0.6
+LPP
+LD        V25000.7
+ON        V25005.2
+ALD
+=         Q0.7
+Network 2
+LD        SM0.0
+LPS
+A         V25001.0
+=         Q1.0
+LRD
+A         V25001.1
+=         Q1.1
+LRD
+LD        V25001.2
+O         V3011.7
+O         V3012.3
+ALD
+=         Q1.2
+LRD
+LD        V25001.3
+O         V3011.7
+O         V3012.3
+ALD
+=         Q1.3
+LRD
+A         V25001.4
+=         Q1.4
+LRD
+A         V25001.5
+=         Q1.5
+LRD
+A         V25001.6
+=         Q1.6
+LPP
+A         V25001.7
+=         Q1.7
+END_SUBROUTINE_BLOCK

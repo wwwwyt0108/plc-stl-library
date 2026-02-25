@@ -1,0 +1,59 @@
+SUBROUTINE_BLOCK  信号延时处理:FC50
+TITLE=
+VAR_IN
+监控时间:DWORD;
+复位时间:DWORD;
+监控信号变化:BOOL;
+监控信号:BOOL;
+输出状态:BOOL;
+复位:BOOL;
+END_VAR
+VAR_OUT
+结果输出:BOOL;
+END_VAR
+BEGIN
+Network 1
+LD        L8.1
+A         L8.0
+LDN       L8.1
+AN        L8.0
+OLD
+=         L8.5
+Network 2
+LD        SM0.0
+LPS
+AN        L8.5
+BITIM     LD9
+LRD
+A         L8.5
+BITIM     LD17
+LRD
+A         L8.5
+CITIM     LD9, LD13
+LPP
+AN        L8.5
+CITIM     LD17, LD21
+Network 3
+LD        SM0.0
+LPS
+A         L8.5
+LPS
+LDD>=     LD13, LD0
+AN        L8.2
+ALD
+S         L8.4, 1
+LPP
+LDD>=     LD13, LD0
+A         L8.2
+ALD
+S         L8.4, 1
+LRD
+LDN       L8.5
+AD>=      LD21, LD4
+AN        L8.2
+ALD
+R         L8.4, 1
+LPP
+A         L8.3
+R         L8.4, 1
+END_SUBROUTINE_BLOCK

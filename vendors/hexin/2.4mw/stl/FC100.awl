@@ -1,0 +1,84 @@
+SUBROUTINE_BLOCK  数模转换:FC100
+TITLE=
+BEGIN
+Network 1 VW64-VW78为系统第二个模块模拟量通道采集信号地址，地址范围0-32000，在拨码为001时对应4-20ma，通过线性转换块将采集到的0-32000数字数据转换为实际物理量。
+LD        SM0.0
+CALL      S_ITR:FC0, TT01供液温度:VW64, 32000, 0, 80.0, -40.0, TT01供液温度HMI:VD5000
+CALL      S_ITR:FC0, TT02回液温度:VW66, 32000, 0, 80.0, -40.0, TT02回液温度HMI:VD5004
+CALL      S_ITR:FC0, PT01供液压力:VW68, 32000, 0, 1.0, 0.0, PT01供液压力HMI:VD5008
+CALL      S_ITR:FC0, PT02回液压力:VW70, 32000, 0, 1.0, 0.0, PT02回液压力HMI:VD5012
+Network 2
+LD        SM0.0
+CALL      S_ITR:FC0, FT01供液流量:VW72, 32000, 0, 200.0, 0.0, FT01供液流量HMI:VD5016
+CALL      S_ITR:FC0, 集装箱温度1:VW74, 32000, 0, 80.0, -40.0, 集装箱温度:VD5040
+CALL      S_ITR:FC0, 集装箱湿度1:VW76, 32000, 0, 100.0, 0.0, 集装箱湿度:VD5044
+CALL      S_ITR:FC0, 室外温度:VW78, 32000, 0, 80.0, -40.0, 室外温度变送器:VD5048
+Network 3 VW128-VW142为系统第三个模块模拟量通道采集信号地址，地址范围0-32000，在拨码为001时对应4-20ma，通过线性转换块将采集到的0-32000数字数据转换为实际物理量。 其中原模拟量寻址有误，现直接用实际模拟量底子VW128-130运算
+LD        SM0.0
+CALL      S_ITR:FC0, V001阀门反馈:VW128, 32000, 0, 100.0, 0.0, 阀门开度反馈:VD5052
+CALL      S_ITR:FC0, VF01变频器电流反馈:VW130, 32000, 0, 100.0, 0.0, VF01变频器电流反馈HMI:VD5028
+Network 4 对应热电偶模块，热电偶模块直接输出为0-32767或者-32767-0，根据型号进行拨码，温度模块数据已经是实际温度，单位0.01℃，寻址为AIW寻址，AIW寻址直接根据占用情况按顺序排列，无需第几个模块。 其中原AIW寻址有误，可忽略AIW的注释，AIW0为主柜温度，2为A柜温度
+LD        SM0.0
+CALL      DIV_ctrl:CF1, 主柜温度:AIW0, 主控柜温度:VD5032
+CALL      DIV_ctrl:CF1, B柜温度:AIW2, A柜温度:VD5036
+Network 5 对阀门开度进行输出，此模块只支持0-20ma，输出4-20ma对应实际就为6400-32000
+LD        SM0.0
+CALL      S_RTI:FC3, 阀门开度设定:VD5056, 100.0, 0.0, 32000, 6400, EV001阀门调度:AQW0
+Network 6 干冷机变频器已经设定最大频率为60，干冷机变频器接收频率效果为0-10000对应干冷器的最小频率到最大频率。
+LD        SM0.0
+CALL      S_RTI:FC3, 给定频率:VD28000, 60.0, 0.0, 10000, 0, 干冷机给定频率:VW50540
+Network 7 将读取回的仪表1数据进行转换，地址详解参考RTU通讯，转换规则参考对应地址说明书单位解释。
+LD        SM0.0
+LPS
+MOVR      VD50000, VD6000
+AENO
+MOVR      VD50040, VD6012
+LRD
+MOVR      VD50004, VD6004
+AENO
+MOVR      VD50044, VD6016
+LRD
+MOVR      VD50008, VD6008
+AENO
+MOVR      VD50048, VD6020
+LRD
+MOVR      VD50092, VD6024
+AENO
+*R        0.001, VD6024
+AENO
+MOVR      VD50140, VD6028
+LPP
+DTR       VD50120, AC0
+AENO
+MOVR      AC0, VD6032
+*R        0.1, VD6032
+Network 8 将读取回的仪表2数据进行转换，地址详解参考RTU通讯，转换规则参考对应地址说明书单位解释
+LD        SM0.0
+LPS
+MOVR      VD50200, VD6100
+AENO
+MOVR      VD50240, VD6112
+LRD
+MOVR      VD50204, VD6104
+AENO
+MOVR      VD50244, VD6116
+LRD
+MOVR      VD50208, VD6108
+AENO
+MOVR      VD50248, VD6120
+LRD
+MOVR      VD50292, VD6124
+AENO
+*R        0.001, VD6124
+AENO
+MOVR      VD50340, VD6128
+LPP
+DTR       VD50320, AC0
+AENO
+MOVR      AC0, VD6132
+*R        0.1, VD6132
+Network 9 将反馈的干冷机频率转换成实际频率，反馈的干冷机频率为0.01HZ
+LD        SM0.0
+CALL      CF_0:CF0, 干冷机运行频率:VW50530, 干冷机运行频率显示:VW7100
+MOVW      VW50510, VW7102
+END_SUBROUTINE_BLOCK

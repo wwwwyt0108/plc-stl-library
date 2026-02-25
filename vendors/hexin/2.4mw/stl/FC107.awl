@@ -1,0 +1,52 @@
+SUBROUTINE_BLOCK  报警处理:FC107
+TITLE=
+BEGIN
+Network 1 此报警为干冷器马保
+LD        SM0.0
+A         V3001.3
+MOVW      6, VW50550
+Network 2
+LD        SM0.0
+AN        V2801.1
+LPS
+LD        V3010.0
+O         V3001.3
+O         V3012.1
+O         V3012.2
+ALD
+S         V25001.7, 1
+LPP
+LD        V3012.1
+O         V3012.2
+ALD
+R         V25001.0, 1
+Network 3
+LD        SM0.0
+AN        V2801.2
+LD        V3010.1
+O         V3010.4
+O         V3010.5
+O         V3010.6
+O         V3010.7
+ALD
+R         V2800.3, 1
+R         V2800.6, 1
+R         V2800.7, 1
+Network 4
+LD        SM0.0
+LPS
+A         V3011.0
+R         V25001.1, 1
+R         V2800.6, 1
+LRD
+A         V3010.3
+R         V2800.7, 1
+R         V25001.1, 1
+LPP
+LD        V3000.4
+AN        V2800.3
+AN        V2800.1
+AN        V2800.7
+ALD
+R         V25001.1, 1
+END_SUBROUTINE_BLOCK

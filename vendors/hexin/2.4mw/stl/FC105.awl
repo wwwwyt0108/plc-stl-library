@@ -1,0 +1,115 @@
+SUBROUTINE_BLOCK  ≥ı ºªØ“≥√Ê:FC105
+TITLE=
+BEGIN
+Network 1
+LD        SM0.1
+LPS
+R         V3000.0, 32
+LRD
+R         V3008.0, 16
+LRD
+R         V3010.0, 32
+LRD
+R         V25000.0, 16
+LRD
+MOVW      0, VW29000
+AENO
+R         V25005.0, 3
+LRD
+MOVD      0, VD28000
+AENO
+R         V2800.0, 8
+LPP
+MOVW      0, VW29002
+Network 2
+LD        SM0.0
+LPS
+LDD<>     VD3000, 0
+OW<>      VW3008, 0
+OD<>      VD3010, 0
+ALD
+=         V2801.0
+LPP
+LD        V2800.3
+O         V2800.6
+O         V2800.7
+ALD
+=         V2801.4
+Network 3
+LD        SM0.0
+LPS
+AR=       VD7020, 0.0
+MOVR      22.0, VD7020
+LRD
+AR=       VD7012, 0.0
+MOVR      38.0, VD7012
+LRD
+AR=       VD7040, 0.0
+MOVR      5.0, VD7040
+LRD
+AR=       VD7044, 0.0
+MOVR      1.0, VD7044
+LRD
+AW=       VW7048, 0
+MOVW      300, VW7048
+LRD
+AW=       VW7050, 0
+MOVW      200, VW7050
+LRD
+AR=       VD7032, 0.0
+MOVR      5.0, VD7032
+LRD
+AR=       VD7036, 0.0
+MOVR      -5.0, VD7036
+LRD
+AR=       VD7024, 0.0
+MOVR      3.0, VD7024
+LPP
+AR=       VD7028, 0.0
+MOVR      -2.0, VD7028
+Network 4
+LD        SM0.0
+LPS
+MOVR      VD7020, VD7004
++R        VD7024, VD7004
+LRD
+MOVR      VD7020, VD7000
++R        VD7028, VD7000
+LRD
+MOVR      VD7012, VD7016
++R        VD7032, VD7016
+LRD
+MOVR      VD7012, VD7008
++R        VD7036, VD7008
+LPP
+A         SM0.1
+R         V2800.1, 1
+Network 5
+LD        SM0.0
+LPS
+AR=       VD7064, 0.0
+MOVR      0.1, VD7064
+LRD
+AR=       VD7068, 0.0
+MOVR      0.2, VD7068
+LRD
+AR=       VD7072, 0.0
+MOVR      30.0, VD7072
+LPP
+AR=       VD7076, 0.0
+MOVR      35.0, VD7076
+Network 6
+LD        SM0.0
+LPS
+AR=       VD7052, 0.0
+MOVR      0.1, VD7052
+LRD
+AR=       VD7086, 0.0
+MOVR      0.2, VD7086
+LRD
+AR=       VD7072, 0.0
+MOVR      30.0, VD7072
+LPP
+AR=       VD7076, 0.0
+MOVR      35.0, VD7076
+END_SUBROUTINE_BLOCK

@@ -1,0 +1,354 @@
+SUBROUTINE_BLOCK  报警控制:FC102
+TITLE=
+BEGIN
+Network 1
+LD        SM0.0
+LPS
+CALL      信号延时处理:FC50, VD20000, 0, SM0.0, I0.1, SM0.0, V2800.0, V3010.0
+LRD
+AN        V2801.3
+CALL      信号延时处理:FC50, VD20004, 0, SM0.0, I0.3, SM0.0, V2800.0, V3000.0
+LRD
+AN        V2801.3
+CALL      信号延时处理:FC50, VD20008, 0, SM0.0, I0.5, SM0.0, V2800.0, V3000.1
+LRD
+CALL      信号延时处理:FC50, VD20012, 0, SM0.0, I0.7, SM0.0, V2800.0, V3010.1
+LPP
+A         V2801.3
+R         V3000.0, 2
+Network 2
+LD        SM0.0
+LPS
+AN        SM0.0
+CALL      信号延时处理:FC50, VD20016, 0, SM0.0, I1.0, SM0.0, V2800.0, V3010.2
+LRD
+CALL      信号延时处理:FC50, VD20020, 0, SM0.0, I1.2, SM0.0, V2800.0, V3000.2
+LRD
+CALL      信号延时处理:FC50, VD20024, 0, SM0.0, I1.3, SM0.0, V2800.0, V3000.3
+LRD
+CALL      信号延时处理:FC50, VD20024, 0, SM0.0, I1.3, SM0.0, V2800.0, V3000.3
+LRD
+AN        I1.4
+LPS
+TON       T125, 30
+LPP
+A         T125
+S         V3010.3, 1
+LRD
+A         V2800.0
+R         V3010.3, 1
+LRD
+CALL      信号延时处理:FC50, VD20032, 0, SM0.0, I1.5, SM0.0, V2800.0, V3000.4
+LRD
+CALL      信号延时处理:FC50, VD20036, 300, SM0.0, I1.6, SM0.1, V2800.0, V3000.5
+LPP
+AN        SM0.0
+CALL      信号延时处理:FC50, VD20040, 300, SM0.0, I1.7, SM0.1, V2800.0, V3000.6
+Network 3
+LD        SM0.0
+LPS
+LD        Q0.2
+AN        I2.0
+ALD
+=         V49010.0
+LRD
+LD        Q0.3
+AN        I2.1
+ALD
+=         V49010.1
+LRD
+LD        Q0.4
+AN        I2.2
+ALD
+=         V49010.2
+LRD
+LD        Q0.5
+AN        I2.3
+ALD
+=         V49010.3
+LRD
+LD        Q0.6
+AN        I2.4
+ALD
+=         V49010.4
+LPP
+LD        Q0.7
+AN        I2.5
+ALD
+=         V49010.5
+Network 4
+LD        SM0.0
+CALL      信号延时处理:FC50, VD20044, 0, SM0.0, V49010.0, SM0.0, V2800.0, V3000.7
+CALL      信号延时处理:FC50, VD20048, 0, SM0.0, V49010.1, SM0.0, V2800.0, V3010.4
+CALL      信号延时处理:FC50, VD20052, 0, SM0.0, V49010.2, SM0.0, V2800.0, V3010.5
+CALL      信号延时处理:FC50, VD20056, 0, SM0.0, V49010.3, SM0.0, V2800.0, V3001.0
+CALL      信号延时处理:FC50, VD20060, 0, SM0.0, V49010.4, SM0.0, V2800.0, V3010.6
+CALL      信号延时处理:FC50, VD20064, 0, SM0.0, V49010.5, SM0.0, V2800.0, V3010.7
+Network 5
+LD        SM0.0
+LPS
+LD        I2.1
+A         I2.2
+A         I2.4
+ALD
+=         S0.5
+LRD
+LD        Q1.1
+A         I0.6
+A         I0.6
+AN        S0.5
+AN        I2.6
+ALD
+=         V49010.6
+LPP
+CALL      信号延时处理:FC50, VD20068, 1000, SM0.0, V49010.6, SM0.1, V2800.0, V3011.0
+Network 6
+LD        SM0.0
+CALL      信号延时处理:FC50, VD20072, 0, SM0.0, SM0.1, SM0.1, V2800.0, V3011.1
+CALL      信号延时处理:FC50, VD20076, 0, SM0.0, SM0.1, SM0.1, V2800.0, V3011.2
+Network 7 SS3设备舱烟雾告警为干冷器变频器故障，设备舱烟雾报警:I3.3为干冷器故障，干冷器变偏器报警:I3.4为马保故障
+LD        SM0.0
+LPS
+CALL      信号延时处理:FC50, VD20080, 0, SM0.0, I3.0, SM0.0, V2800.0, V3001.1
+LRD
+CALL      信号延时处理:FC50, VD20084, 0, SM0.0, I3.1, SM0.0, V2800.0, V3001.2
+LRD
+CALL      信号延时处理:FC50, VD20088, 0, SM0.0, I3.2, SM0.0, V2800.0, V3001.3
+LRD
+AN        I3.3
+TON       T123, 30
+LRD
+A         T123
+S         V3011.3, 1
+LRD
+A         V2800.0
+R         V3011.3, 1
+LPP
+CALL      信号延时处理:FC50, VD20096, 0, SM0.0, I3.4, SM0.0, V2800.0, V3011.4
+Network 8
+LDB=      VB60101, 3
+OW=       VW60000, 1
+LDB=      VB60102, 3
+OW=       VW60000, 2
+ALD
+LDB=      VB60103, 3
+OW=       VW60000, 3
+ALD
+LDB=      VB60104, 3
+OW=       VW60000, 4
+ALD
+LDB=      VB60105, 3
+OW=       VW60000, 5
+ALD
+=         V49000.0
+Network 9
+LDB=      VB60106, 3
+OW=       VW60000, 6
+LDB=      VB60107, 3
+OW=       VW60000, 7
+ALD
+LDB=      VB60108, 3
+OW=       VW60000, 8
+ALD
+LDB=      VB60109, 3
+OW=       VW60000, 9
+ALD
+LDB=      VB60110, 3
+OW=       VW60000, 10
+ALD
+=         V49000.1
+Network 10
+LDB=      VB60111, 3
+OW=       VW60000, 11
+LDB=      VB60112, 3
+OW=       VW60000, 12
+ALD
+LDB=      VB60113, 3
+OW=       VW60000, 13
+ALD
+LDB=      VB60114, 3
+OW=       VW60000, 14
+ALD
+LDB=      VB60115, 3
+OW=       VW60000, 15
+ALD
+=         V49000.2
+Network 11
+LDB=      VB60116, 3
+OW=       VW60000, 16
+LDB=      VB60117, 3
+OW=       VW60000, 17
+ALD
+LDB=      VB60118, 3
+OW=       VW60000, 18
+ALD
+LDB=      VB60119, 3
+OW=       VW60000, 19
+ALD
+LDB=      VB60120, 3
+OW=       VW60000, 20
+ALD
+=         V49000.3
+Network 12
+LD        SM0.0
+LPS
+AN        SM0.0
+CALL      信号延时处理:FC50, VD20100, 0, SM0.0, V49000.2, SM0.0, V2800.0, V3011.5
+LRD
+CALL      信号延时处理:FC50, VD20104, 0, SM0.0, V49000.3, SM0.0, V2800.0, V3011.6
+LRD
+CALL      信号延时处理:FC50, VD20108, 300, SM0.0, V49000.0, SM0.1, V2800.0, V3001.4
+LPP
+CALL      信号延时处理:FC50, VD20112, 300, SM0.0, V49000.1, SM0.1, V2800.0, V3001.5
+Network 13
+LD        SM0.0
+LPS
+LDR<=     VD5000, -40.0
+OR>=      VD5000, 80.0
+ALD
+=         V49000.5
+LRD
+LDR<=     VD5004, -40.0
+OR>=      VD5004, 80.0
+ALD
+=         V49000.6
+LRD
+LDR<=     VD5008, 0.0
+OR>=      VD5008, 1.0
+ALD
+=         V49000.7
+LRD
+LDR<=     VD5012, 0.0
+OR>=      VD5012, 1.0
+ALD
+=         V49001.0
+LRD
+LD        T109
+AR<=      VD5016, 0.0
+OR>=      VD5016, 200.0
+ALD
+=         V49001.1
+LPP
+LDR<=     VD5040, -40.0
+OR>=      VD5040, 80.0
+OR<=      VD5044, 0.0
+OR>=      VD5044, 100.0
+ALD
+=         V49001.2
+Network 14
+LD        SM0.0
+CALL      信号延时处理:FC50, VD20116, 300, SM0.0, V49000.5, SM0.1, V2800.0, V3008.0
+CALL      信号延时处理:FC50, VD20120, 300, SM0.0, V49000.6, SM0.1, V2800.0, V3008.1
+CALL      信号延时处理:FC50, VD20124, 300, SM0.0, V49000.7, SM0.1, V2800.0, V3008.2
+CALL      信号延时处理:FC50, VD20128, 300, SM0.0, V49001.0, SM0.1, V2800.0, V3008.3
+CALL      信号延时处理:FC50, VD20132, 300, SM0.0, V49001.1, SM0.1, V2800.0, V3008.4
+CALL      信号延时处理:FC50, VD20136, 300, SM0.0, V49001.2, SM0.1, V2800.0, V3011.7
+Network 15
+LD        SM0.0
+LPS
+MOVR      VD5056, LD10
+AENO
+-R        VD5052, LD10
+AENO
+AR<       LD10, 0.0
+*R        -1.0, LD10
+LRD
+AR>       LD10, 20.0
+=         V49001.3
+LRD
+LDR<=     VD5032, -50.0
+OR>=      VD5032, 200.0
+ALD
+=         V49001.4
+LPP
+LDR<=     VD5036, -50.0
+OR>=      VD5036, 200.0
+ALD
+=         V49001.5
+Network 16
+LD        SM0.0
+CALL      信号延时处理:FC50, VD20140, 300, SM0.0, V49001.3, SM0.1, V2800.0, V3001.6
+CALL      信号延时处理:FC50, VD20144, 300, SM0.0, V49001.4, SM0.1, V2800.0, V3008.7
+CALL      信号延时处理:FC50, VD20148, 300, SM0.0, V49001.4, SM0.1, V2800.0, V3009.0
+Network 17
+LD        SM0.0
+LPS
+A         Q1.0
+TON       T109, 100
+LRD
+MOVR      VD5088, VD5092
+-R        0.005, VD5092
+LRD
+A         T109
+LPS
+AR<       VD5016, VD5060
+=         V49001.6
+LRD
+AR<       VD5016, VD5064
+=         V49001.7
+LRD
+AR<       VD5000, VD5068
+=         V49002.0
+LRD
+AR>       VD5000, VD5072
+=         V49002.1
+LRD
+AR>       VD5000, VD5076
+=         V49002.2
+LRD
+AR>       VD5008, VD5080
+=         V49002.3
+LRD
+AR>       VD5008, VD5084
+=         V49002.4
+LRD
+AR<       VD5012, VD5088
+=         V49002.5
+LPP
+AR<       VD5012, VD5092
+=         V49002.6
+LRD
+AR>       VD5032, 60.0
+=         V49002.7
+LPP
+AR>       VD5036, 60.0
+=         V49003.0
+Network 18
+LD        SM0.0
+CALL      信号延时处理:FC50, VD20160, 300, SM0.0, V49001.6, SM0.1, V2800.0, V3001.7
+CALL      信号延时处理:FC50, VD20164, 0, SM0.0, V49001.7, SM0.0, V2800.0, V3012.0
+CALL      信号延时处理:FC50, VD20168, 300, SM0.0, V49002.0, SM0.1, V2800.0, V3002.0
+CALL      信号延时处理:FC50, VD20172, 300, SM0.0, V49002.1, SM0.1, V2800.0, V3002.1
+CALL      信号延时处理:FC50, VD20176, 0, SM0.0, V49002.2, SM0.0, V2800.0, V3012.1
+Network 19
+LD        SM0.0
+CALL      信号延时处理:FC50, VD20180, 300, SM0.0, V49002.3, SM0.1, V2800.0, V3002.2
+CALL      信号延时处理:FC50, VD20184, 300, SM0.0, V49002.4, SM0.1, V2800.0, V3002.3
+CALL      信号延时处理:FC50, VD20188, 300, SM0.0, V49002.5, SM0.1, V2800.0, V3002.4
+CALL      信号延时处理:FC50, VD20192, 0, SM0.0, V49002.6, SM0.0, V2800.0, V3012.2
+CALL      信号延时处理:FC50, VD20144, 300, SM0.0, V49002.7, SM0.1, V2800.0, V3002.5
+CALL      信号延时处理:FC50, VD20148, 300, SM0.0, V49003.0, SM0.1, V2800.0, V3002.6
+Network 20
+LD        SM0.0
+LPS
+ROUND     VD28000, AC0
+AENO
+DTI       AC0, AC1
+LRD
+MOVW      VW7100, LW30
+AENO
+-I        AC1, LW30
+AENO
+AW<=      LW30, 0
+*I        -1, LW30
+LRD
+AW>       LW30, 5
+=         V49003.1
+LRD
+AR>       VD5040, VD5116
+=         V49003.2
+LRD
+CALL      信号延时处理:FC50, VD20212, 0, SM0.0, V49003.1, SM0.1, V2800.0, V3002.7
+LPP
+CALL      信号延时处理:FC50, 30000, 1000, SM0.0, V49003.2, SM0.1, V2800.0, V3012.3
+END_SUBROUTINE_BLOCK

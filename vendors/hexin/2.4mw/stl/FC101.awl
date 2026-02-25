@@ -1,0 +1,325 @@
+SUBROUTINE_BLOCK  RTU通讯:FC101
+TITLE=
+BEGIN
+Network 1 初始化通讯流程
+LD        SM0.0
+LPS
+A         SM0.1
+S         S0.0, 1
+MOVW      0, VW60000
+LRD
+A         S0.0
+TON       T180, 1
+LPP
+A         T180
+MOVW      1, VW60000
+AENO
+R         S0.0, 1
+Network 2 设置通讯参数，初始化通讯
+LD        SM0.0
+=         L60.0
+LD        SM0.0
+=         L63.7
+LD        L60.0
+CALL      MBUS_CTRL_PORT1:FC1, L63.7, 9600, 0, 500, M0.0, VB60100
+Network 3 读取电表1的地址0-4，A-C相的电压，数据为实数，3个实数需要读取6个字
+LD        SM0.0
+AW=       VW60000, 1
+=         L60.0
+LDW=      VW60000, 1
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 1, 0, 40001, 6, &VB50000, M0.1, VB60101
+Network 4 读取完成继续轮讯
+LDW=      VW60000, 1
+A         M0.1
+MOVW      2, VW60000
+AENO
+R         M0.1, 1
+Network 5 读取电表1的地址16-20，A-C相的电流，数据为实数可直接使用，3个实数需要读取6个字
+LD        SM0.0
+AW=       VW60000, 2
+=         L60.0
+LDW=      VW60000, 2
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 1, 0, 40017, 6, &VB50040, M0.2, VB60102
+Network 6
+LDW=      VW60000, 2
+A         M0.2
+MOVW      3, VW60000
+AENO
+R         M0.2, 1
+Network 7 读取电表1的地址24-30，A-C相的功率及有用功，数据为实数可直接使用，4个实数需要读取8个字，其中A-C相的功率暂时程序未使用
+LD        SM0.0
+AW=       VW60000, 3
+=         L60.0
+LDW=      VW60000, 3
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 1, 0, 40025, 8, &VB50080, M0.3, VB60103
+Network 8
+LDW=      VW60000, 3
+A         M0.3
+MOVW      4, VW60000
+AENO
+R         M0.3, 1
+Network 9 读取电表1的地址506，有用功总和，单位为0.1KWh需要进行转换，长度为32位整数占2个字
+LD        SM0.0
+AW=       VW60000, 4
+=         L60.0
+LDW=      VW60000, 4
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 1, 0, 40507, 2, &VB50120, M0.4, VB60104
+Network 10
+LDW=      VW60000, 4
+A         M0.4
+MOVW      5, VW60000
+AENO
+R         M0.4, 1
+Network 11 读取电表1的地址56，当前频率，单位为HZ无需进行转换，长度为32位浮点数占2个字
+LD        SM0.0
+AW=       VW60000, 5
+=         L60.0
+LDW=      VW60000, 5
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 1, 0, 40057, 2, &VB50140, M0.5, VB60105
+Network 12
+LDW=      VW60000, 5
+A         M0.5
+MOVW      6, VW60000
+AENO
+R         M0.5, 1
+Network 13 与网络3相同，只是站号2
+LD        SM0.0
+AW=       VW60000, 6
+=         L60.0
+LDW=      VW60000, 6
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 2, 0, 40001, 6, &VB50200, M0.6, VB60106
+Network 14
+LDW=      VW60000, 6
+A         M0.6
+MOVW      7, VW60000
+AENO
+R         M0.6, 1
+Network 15 与网络5相同，只是站号2
+LD        SM0.0
+AW=       VW60000, 7
+=         L60.0
+LDW=      VW60000, 7
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 2, 0, 40017, 6, &VB50240, M0.7, VB60107
+Network 16
+LDW=      VW60000, 7
+A         M0.7
+MOVW      8, VW60000
+AENO
+R         M0.7, 1
+Network 17 与网络8相同，只是站号2
+LD        SM0.0
+AW=       VW60000, 8
+=         L60.0
+LDW=      VW60000, 8
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 2, 0, 40025, 8, &VB50280, M1.0, VB60108
+Network 18
+LDW=      VW60000, 8
+A         M1.0
+MOVW      9, VW60000
+AENO
+R         M1.0, 1
+Network 19 与网络9相同，只是站号2
+LD        SM0.0
+AW=       VW60000, 9
+=         L60.0
+LDW=      VW60000, 9
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 2, 0, 40507, 2, &VB50320, M1.1, VB60109
+Network 20
+LDW=      VW60000, 9
+A         M1.1
+MOVW      10, VW60000
+AENO
+R         M1.1, 1
+Network 21 与网络10相同，只是站号2
+LD        SM0.0
+AW=       VW60000, 10
+=         L60.0
+LDW=      VW60000, 10
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 2, 0, 40057, 2, &VB50340, M1.2, VB60110
+Network 22
+LDW=      VW60000, 10
+A         M1.2
+MOVW      16, VW60000
+AENO
+R         M1.2, 1
+Network 23 暂时屏蔽程序未实行与网络33相同，站号不同
+LD        SM0.0
+AW=       VW60000, 11
+=         L60.0
+LDW=      VW60000, 11
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 3, 0, 412289, 1, &VB50460, M1.3, VB60111
+Network 24
+LDW=      VW60000, 11
+A         M1.3
+MOVW      12, VW60000
+AENO
+R         M1.3, 1
+Network 25 暂时屏蔽程序未实行与网络35相同，站号不同
+LD        SM0.0
+AW=       VW60000, 12
+=         L60.0
+LDW=      VW60000, 12
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 3, 0, 432769, 1, &VB50470, M1.4, VB60112
+Network 26
+LDW=      VW60000, 12
+A         M1.4
+MOVW      13, VW60000
+AENO
+R         M1.4, 1
+Network 27 暂时屏蔽程序未实行与网络37相同，站号不同
+LD        SM0.0
+AW=       VW60000, 13
+=         L60.0
+LDW=      VW60000, 13
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 3, 0, 44098, 1, &VB50480, M1.5, VB60113
+Network 28
+LDW=      VW60000, 13
+A         M1.5
+MOVW      14, VW60000
+AENO
+R         M1.5, 1
+Network 29 暂时屏蔽程序未实行与网络39相同，站号不同
+LD        SM0.0
+AW=       VW60000, 14
+=         L60.0
+LDW=      VW60000, 14
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 3, 1, 44097, 1, &VB50490, M1.6, VB60114
+Network 30
+LDW=      VW60000, 14
+A         M1.6
+MOVW      15, VW60000
+AENO
+R         M1.6, 1
+Network 31 暂时屏蔽程序未实行与网络41相同，站号不同
+LD        SM0.0
+AW=       VW60000, 15
+=         L60.0
+LDW=      VW60000, 15
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 3, 1, 48193, 1, &VB50500, M1.7, VB60115
+Network 32
+LDW=      VW60000, 15
+A         M1.7
+MOVW      16, VW60000
+AENO
+R         M1.7, 1
+Network 33 对汇川变频器3000H，读取当前变频器状态1为运行，3为停机，5为故障，为一个字
+LD        SM0.0
+AW=       VW60000, 16
+=         L60.0
+LDW=      VW60000, 16
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 4, 0, 412289, 1, &VB50510, M2.0, VB60116
+Network 34
+LDW=      VW60000, 16
+A         M2.0
+MOVW      17, VW60000
+AENO
+R         M2.0, 1
+Network 35 对汇川变频器8000H，读取当前变频器具体报警信息，备用数据，有读取到数据但未使用
+LD        SM0.0
+AW=       VW60000, 17
+=         L60.0
+LDW=      VW60000, 17
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 4, 0, 432769, 1, &VB50520, M2.1, VB60117
+Network 36
+LDW=      VW60000, 17
+A         M2.1
+MOVW      18, VW60000
+AENO
+R         M2.1, 1
+Network 37 对汇川变频器1001H，读取当前变频器频率，单位为0.01HZ需要进行转换使用长度1个字
+LD        SM0.0
+AW=       VW60000, 18
+=         L60.0
+LDW=      VW60000, 18
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 4, 0, 44098, 1, &VB50530, M2.2, VB60118
+Network 38
+LDW=      VW60000, 18
+A         M2.2
+MOVW      19, VW60000
+AENO
+R         M2.2, 1
+Network 39 对汇川变频器1000H，写入频率给变频器，0-10000对应变频器的0-最大频率，需要转换发送，长度一个字
+LD        SM0.0
+AW=       VW60000, 19
+=         L60.0
+LDW=      VW60000, 19
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 4, 1, 44097, 1, &VB50540, M2.3, VB60119
+Network 40
+LDW=      VW60000, 19
+A         M2.3
+MOVW      20, VW60000
+AENO
+R         M2.3, 1
+Network 41 对应汇川变频器1000H，给当前变频器发送运行命令，1为运行，5为停机长度为一个字
+LD        SM0.0
+AW=       VW60000, 20
+=         L60.0
+LDW=      VW60000, 20
+EU
+=         L63.7
+LD        L60.0
+CALL      MBUS_MSG_PORT1:FC2, L63.7, 4, 1, 48193, 1, &VB50550, M2.4, VB60120
+Network 42
+LDW=      VW60000, 20
+A         M2.4
+MOVW      1, VW60000
+AENO
+R         M2.4, 1
+END_SUBROUTINE_BLOCK

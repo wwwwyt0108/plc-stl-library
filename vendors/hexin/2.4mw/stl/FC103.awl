@@ -1,0 +1,199 @@
+SUBROUTINE_BLOCK  自动控制:FC103
+TITLE=
+BEGIN
+Network 1
+LD        V2800.1
+LPS
+EU
+S         V25001.0, 1
+R         S1.0, 1
+R         V2800.5, 1
+R         V2800.2, 1
+R         V25001.1, 3
+R         V25005.0, 3
+LPP
+ED
+R         V25001.0, 1
+Network 2
+LD        V2800.1
+LPS
+LDN       S1.0
+AR>=      VD5000, VD7000
+AR<=      VD5000, VD7020
+ALD
+MOVR      5.0, VD5056
+AENO
+S         S1.0, 1
+LRD
+LDN       T101
+AR>=      VD5000, VD7000
+AR<=      VD5000, VD7020
+ALD
+TON       T101, VW7048
+LRD
+LDN       T102
+AR<=      VD5000, VD7004
+AR>       VD5000, VD7020
+ALD
+TON       T102, VW7048
+S         S1.0, 1
+LRD
+A         T101
++R        VD7040, VD5056
+LPP
+A         T102
+-R        VD7040, VD5056
+Network 3
+LD        V2800.1
+LPS
+AR<       VD5000, VD7000
+TON       T105, VW7048
+LRD
+AR>       VD5000, VD7004
+TON       T106, VW7048
+LRD
+LD        T105
+OR>       VD5056, 100.0
+ALD
+MOVR      100.0, VD5056
+LPP
+LD        T106
+OR<       VD5056, 0.0
+ALD
+MOVR      0.0, VD5056
+Network 4 此风机为干冷器
+LD        V2800.1
+LPS
+LDN       T104
+AR>=      VD5000, VD7008
+AR<=      VD5000, VD7012
+ALD
+TON       T104, VW7050
+LRD
+LDN       T103
+AR<=      VD5000, VD7016
+AR>       VD5000, VD7012
+ALD
+TON       T103, VW7050
+LRD
+A         T104
+-R        VD7044, VD28000
+LRD
+A         T103
++R        VD7044, VD28000
+LPP
+AN        V3001.3
+MOVW      1, VW50550
+Network 5 此风机为干冷器
+LD        V2800.1
+LPS
+AR<       VD5000, VD7008
+TON       T108, VW7050
+LRD
+AR>       VD5000, VD7016
+TON       T107, VW7050
+LRD
+LD        T108
+OR<       VD28000, 20.0
+ALD
+MOVR      20.0, VD28000
+LPP
+LD        T107
+OR>       VD28000, 60.0
+ALD
+MOVR      60.0, VD28000
+Network 6
+LD        SM0.0
+LPS
+AN        V2800.1
+LPS
+AN        V2800.2
+MOVW      6, VW50550
+AENO
+MOVR      0.0, VD28000
+LRD
+AN        V2800.5
+MOVR      0.0, VD5056
+LRD
+A         V2800.2
+MOVW      1, VW50550
+AENO
+MOVR      VD7056, VD28000
+LPP
+A         V2800.5
+MOVR      VD7060, VD5056
+LPP
+AN        V2800.5
+EU
+MOVR      0.0, VD5056
+Network 7
+LD        SM0.0
+A         V2800.1
+LPS
+AR<       VD5012, VD7064
+TON       T111, VW7080
+LRD
+AR>       VD5012, VD7068
+TON       T112, VW7080
+LRD
+A         T111
+EU
+S         V25005.2, 1
+S         V25005.1, 1
+LRD
+LD        V25005.2
+A         I2.4
+A         I2.2
+ALD
+EU
+S         V25001.1, 1
+LRD
+A         T112
+EU
+R         V25001.1, 1
+R         V25005.2, 1
+R         V25005.1, 1
+LPP
+ED
+R         V25001.1, 1
+R         V25005.2, 1
+R         V25005.1, 1
+Network 8
+LD        SM0.0
+AN        V2801.3
+LPS
+A         V2800.1
+LPS
+AR>       VD5040, VD7072
+=         V49015.0
+LPP
+AR>       VD5040, VD7076
+=         V49015.1
+LRD
+CALL      信号延时处理:FC50, 3000, 3000, SM0.0, V49015.0, SM0.1, SM0.1, V49015.2
+LRD
+CALL      信号延时处理:FC50, 3000, 3000, SM0.0, V49015.1, SM0.1, SM0.1, V49015.3
+LRD
+A         V49015.2
+LPS
+EU
+S         V25001.2, 1
+LPP
+ED
+R         V25001.2, 1
+LRD
+A         V49015.3
+LPS
+EU
+S         V25001.3, 1
+LPP
+ED
+R         V25001.3, 1
+LPP
+A         V2800.1
+ED
+R         V25001.2, 1
+R         V25001.3, 1
+R         V49015.2, 1
+R         V49015.3, 1
+END_SUBROUTINE_BLOCK

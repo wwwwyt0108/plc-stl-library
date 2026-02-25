@@ -1,0 +1,9 @@
+LD        Always_On:SM0.0
+CALL      初始化页面:FC105
+CALL      数模转换:FC100
+CALL      RTU通讯:FC101
+CALL      报警控制:FC102
+CALL      报警处理:FC107
+CALL      自动控制:FC103
+CALL      手动页面:FC106
+CALL      IO映射:FC104
